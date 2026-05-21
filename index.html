@@ -915,9 +915,18 @@ class Game {
       }
     }
 
-    // Player start
-    const px = Math.floor(COLS/2) * TILE_SIZE - TANK_SIZE/2 + TILE_SIZE/2;
-    const py = (ROWS - 3) * TILE_SIZE;
+    // Player start — place above the base and clear a 3x3 spawn zone
+    const playerCol = Math.floor(COLS / 2) - 1;
+    const playerRow = ROWS - 6;
+    for (let r = playerRow; r < playerRow + 3; r++) {
+      for (let c = playerCol; c < playerCol + 3; c++) {
+        if (r >= 0 && r < ROWS && c >= 0 && c < COLS) {
+          this.map[r][c] = 0;
+        }
+      }
+    }
+    const px = playerCol * TILE_SIZE;
+    const py = playerRow * TILE_SIZE;
     this.player = new Tank(px, py, DIR.UP, true);
 
     this.enemies = [];
