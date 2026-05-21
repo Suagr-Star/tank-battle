@@ -1,0 +1,13 @@
+# OS files
+Thumbs.db
+*.swp
+*.swo
+.DS_Store
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs
+*.log
